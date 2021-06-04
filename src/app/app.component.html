@@ -1,6 +1,6 @@
 <main class="layout_container">
   <header class="header-top animation">
-    <div style="display:flex; flex-direction: row; align-items: center; margin-top: 6rem; justify-content: space-between;">
+    <div class="header-link-div">
       <div>
       </div>
       <hr class="hr-class">
@@ -12,14 +12,17 @@
       <img src="assets/images/rolandodev_image.JPEG">
     </div>
     <div class="about-me-paragraph">
-      <h1>
-        <span class="page-title">Hello, I'm Rolando.</span>
-        <span class="page-title page-title-bold">Software Engineer</span>
-        <span class="page-title">and coffee lover.</span>
+      <h1 class="about-me-h1-title">
+        <span class="page-title" >Hello, my name is Rolando Cepeda</span>
+        <span class="page-title title-animation" #whoami> and I'm a {{whoAmI}}</span>
       </h1>
-      <p class="intro-text"><strong>TL;DR</strong>  I love learning, my fiancé, coding, coffee, and all things League of Legends.</p>
-      <p class="intro-text">I'm a small town kid with big dreams. I’ve had the pleasure of working alongside some incredible engineers, designers, business analysts, and product owners. 
-                            I’m extremly passionate about code standards, DevOps and reactive Javascript frameworks (Angular is my jam).</p>
+      <!-- <h2></h2> -->
+      <div class="about-me-tldr">
+        <p class="intro-text"><strong class="page-title-bold">TL;DR</strong>  I love learning, my fiancé, coding, coffee, keyboards, and all things League of Legends.</p>
+        <p class="intro-text">I'm a small town kid with big dreams. I have a degree in Engineering Physics but have a passion for software development. 
+                              I’ve had the pleasure of working alongside some incredible engineers, designers, business analysts, and product owners. 
+                              I’m extremly passionate about code standards, DevOps and reactive Javascript frameworks (Angular is my jam).</p>
+      </div>
     </div>
   </div>
   
@@ -62,7 +65,13 @@
   <div class="section animation">
     <!-- <h1>
       My Work
-    </h1> -->
+    </h1>
+    <div style="display: flex; flex-direction: row; justify-content: space-evenly; padding-bottom: 3rem;">
+      <mat-card>Project 1</mat-card>
+      <mat-card>Project 2</mat-card>
+      <mat-card>Project 3</mat-card>
+
+    </div> -->
   </div>
   
   
