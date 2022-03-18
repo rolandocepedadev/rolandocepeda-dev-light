@@ -1,0 +1,71 @@
+default:
+  image: node:14
+
+stages:
+  - installDependencies
+  - lint
+  - test
+  - build
+  - deploy
+
+installDependenciesUI:
+  stage: installDependencies
+  artifacts:
+    expire_in: 30 minutes
+    paths:
+      - node_modules/
+      - dist/
+  script:
+    - npm install
+    - npm run build
+
+lint-code:
+  stage: lint
+  script:
+    - npm run lint
+  dependencies:
+    - installDependenciesUI
+
+test-code:
+  stage: test
+  script:
+    - npm run test
+  image: node:12-alpine
+  dependencies:
+    - installDependenciesUI
+  before_script:
+  - apk add chromium
+  - export CHROME_BIN=/usr/bin/chromium-browser
+
+variables:
+  PROJECT_PATH: "$CI_PROJECT_DIR"
+  APP_OUTPUT_PATH: "$CI_PROJECT_DIR/artifacts/app"
+
+build_app:
+  stage: build
+  image: node:12-alpine
+  before_script:
+    - apk add zip
+  script:
+    - npm run build
+    - zip -r angular-app.zip dist
+  artifacts:
+    paths:
+      - angular-app.zip
+  dependencies:
+    - installDependenciesUI
+
+deploy:
+  stage: deploy
+  image: alpine
+  before_script:
+    - apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+  script:
+    - scp -o StrictHostKeyChecking=no angular-app.zip bitnami@3.209.201.21:/home/bitnami/build/
+    - ssh -o StrictHostKeyChecking=no bitnami@3.209.201.21 "cd /home/bitnami/build/; unzip -o angular-app.zip -d ./"
+    - ssh -o StrictHostKeyChecking=no bitnami@3.209.201.21 "cd /home/bitnami/build/; \cp -r dist/rolandocepedadev/* ../deployment/"
+

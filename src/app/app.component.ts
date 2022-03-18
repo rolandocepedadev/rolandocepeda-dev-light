@@ -10,17 +10,17 @@ export class AppComponent implements AfterViewInit {
   constructor(private cdr: ChangeDetectorRef) {
   }
 
-  ngAfterViewInit() {
+  ngAfterViewInit(): void {
     this.animateWhoAmI();
   }
 
 
-  animateWhoAmI() {
+  animateWhoAmI(): void {
     document.addEventListener('DOMContentLoaded', (event) => {
       // array with texts to type in typewriter
-      var dataText = ['Software Engineer.', 'DevOps Engineer.', 'Keyboard Enthusiast.'];
+      const dataText = ['Software Engineer.', 'DevOps Engineer.', 'Keyboard Enthusiast.'];
 
-      let animateText = () => dataText.forEach((text, index) => {
+      const animateText = () => dataText.forEach((text, index) => {
         setTimeout(() => {
           this.whoAmI = '';
           text.split('').forEach((c, j) => {
@@ -28,19 +28,19 @@ export class AppComponent implements AfterViewInit {
               this.whoAmI = this.whoAmI + c;
               if (j === text.length - 1) {
                 setTimeout(() => {
-                  let returnTitle = this.whoAmI.split('');
-                  return text.split('').forEach((c, j) => {
+                  const returnTitle = this.whoAmI.split('');
+                  return text.split('').forEach((char, k) => {
                     return setTimeout(() => {
                       returnTitle.pop();
                       this.whoAmI = returnTitle.join('');
-                      if (index === dataText.length - 1 && j === text.length - 1) {
+                      if (index === dataText.length - 1 && k === text.length - 1) {
                         setTimeout(() => {
                           animateText();
                         }, 1000);
                       }
-                    }, j * 150);
+                    }, k * 150);
                   });
-                }, 1000)
+                }, 1000);
               }
             }, j * 150);
           });
