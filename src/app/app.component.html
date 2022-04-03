@@ -9,7 +9,7 @@
 
   <div class="section animation about-me-container">
     <div class="about-me-picture">
-      <img src="assets/images/rolandodev_image.JPEG">
+      <img class="profile-img" src="assets/images/rolandodev_image.JPEG">
     </div>
     <div class="about-me-paragraph">
       <h1 class="about-me-h1-title">
@@ -41,41 +41,23 @@
         </a></p>
     </div>
     <div class="chip-container">
-      <span class="chip">Angular</span>
-      <span class="chip">React</span>
-      <span class="chip">Java</span>
-      <span class="chip">Python</span>
-      <span class="chip">Dotnet/C#</span>
-      <span class="chip">Node</span>
-      <span class="chip">Docker</span>
-      <span class="chip">Ansible</span>
-      <span class="chip">Openshift</span>
-      <span class="chip">Kubernetes</span>
-      <span class="chip">Jenkins</span>
-      <span class="chip">CSS</span>
-      <span class="chip">SCSS</span>
-      <span class="chip">SASS</span>
-      <span class="chip">Postgres</span>
-      <span class="chip">Elastic Search</span>
-      <span class="chip">GeoServer</span>
-      <span class="chip">OpenLayers</span>
-      <span class="chip">Leaflet</span>
-      <span class="chip">Unit Testing</span>
-      <span class="chip">TDD</span>
-      <span class="chip">Agile</span>
+      <span class="chip" *ngFor="let skill of skills">{{skill}}</span>
     </div>
   </div>
 
-  <div class="section animation">
-    <!-- <h1>
+  <div class="section animation" style="padding-bottom: 12rem;">
+    <h1>
       My Work
     </h1>
-    <div style="display: flex; flex-direction: row; justify-content: space-evenly; padding-bottom: 3rem;">
-      <mat-card>Project 1</mat-card>
-      <mat-card>Project 2</mat-card>
-      <mat-card>Project 3</mat-card>
-
-    </div> -->
+    <div class="projects-cards">
+      <mat-card class="project-card" *ngFor="let project of projects">
+        <mat-card-header>
+          <mat-card-title>{{project.name}}</mat-card-title>
+          <mat-card-subtitle>{{project.company}}</mat-card-subtitle>
+        </mat-card-header>
+        <img style="width: 100%;" src="{{project.imageURL}}">
+      </mat-card>
+    </div>
   </div>
 
 

@@ -5,10 +5,10 @@
 }
 
 .header-link-div {
-    display:flex; 
-    flex-direction: row; 
-    align-items: center; 
-    margin-top: 6rem; 
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 6rem;
     justify-content: space-between;
 }
 
@@ -129,15 +129,15 @@
 }
 
 .skill-container {
-    display: flex; 
-    flex-direction: row; 
+    display: flex;
+    flex-direction: row;
     align-items: flex-end
 }
 .about-me-container {
  display: flex;
  flex-direction: row;
  justify-content: space-between;
- align-items: center;       
+ align-items: center;
 }
 
 .about-me-paragraph {
@@ -148,7 +148,7 @@
     margin-top: 3rem;
 }
 
-img {
+.profile-img {
     height: 100%;
     width: 500px;
     border-radius: 4px;
@@ -188,18 +188,39 @@ img {
     margin-left: 1rem;
 }
 
+.projects-cards {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr 1fr;;
+  gap: 16px;
+}
+.project-card:hover {
+  cursor: pointer;
+  background-color: rgba(55, 53, 47, 0.03);
+}
+.project-card-name {
+  display: flex;
+  flex-direction: row;
+  justify-items: center;
+  align-items: center;
+}
+
+.project-company{
+  font-size: 12px;
+}
+
 @media screen and (max-width: 900px) {
-    img {
+    .profile-img {
         height: 100%;
         width: 18rem;
         border-radius: 4px;
     }
 
     .header-link-div {
-        display:flex; 
-        flex-direction: row; 
-        align-items: center; 
-        margin-top: 2rem; 
+        display:flex;
+        flex-direction: row;
+        align-items: center;
+        margin-top: 2rem;
         justify-content: space-between;
     }
 
@@ -208,8 +229,8 @@ img {
     }
 
     .skill-container {
-        display: flex; 
-        flex-direction: column; 
+        display: flex;
+        flex-direction: column;
         align-items: flex-end
     }
 
@@ -257,4 +278,25 @@ img {
         font-size: 1.75em;
         height: 140px;
     }
+
+    .projects-cards {
+      display:flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2rem;
+      justify-content: space-between;
+    }
+
+    .project-card {
+      /* margin-top: 2rem; */
+    }
+}
+
+.example-card {
+  /* width: 300px; */
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+  background-size: cover;
 }

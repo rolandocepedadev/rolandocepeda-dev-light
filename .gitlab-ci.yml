@@ -65,7 +65,7 @@ deploy:
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
   script:
-    - scp -o StrictHostKeyChecking=no angular-app.zip bitnami@3.209.201.21:/home/bitnami/build/
-    - ssh -o StrictHostKeyChecking=no bitnami@3.209.201.21 "cd /home/bitnami/build/; unzip -o angular-app.zip -d ./"
-    - ssh -o StrictHostKeyChecking=no bitnami@3.209.201.21 "cd /home/bitnami/build/; \cp -r dist/rolandocepedadev/* ../deployment/"
+    - scp -o StrictHostKeyChecking=no angular-app.zip $SSH_USER@$SSH_IP:/home/bitnami/build/
+    - ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_IP "cd /home/bitnami/build/; unzip -o angular-app.zip -d ./"
+    - ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_IP "cd /home/bitnami/build/; \cp -r dist/rolandocepedadev/* ../deployment/"
 
