@@ -9,9 +9,8 @@ export class AppComponent implements AfterViewInit {
   title = 'rolandocepedadev';
   whoAmI = '';
   skills = ['Angular', 'React', 'Java', 'Python', 'Dotnet/C#',
-            'Node', 'Docker', 'Ansible', 'Openshift', 'Kubernetes',
-            'Jenkins', 'CSS', 'SCSS', 'SASS', 'Postgres', 'Elastic Search',
-            ' GeoServer', 'OpenLayers', 'Unit testing', 'TDD', 'Agile'];
+    'Node', 'Docker', 'Ansible', 'Openshift', 'Kubernetes', 'Terraform', 'Helm',
+    'Jenkins', 'Postgres', 'Elastic Search', 'GeoServer', 'OpenLayers', 'Unit testing', 'TDD', 'Agile'];
   projects: Project[] = [
     {
       name: 'rolandocepeda.dev',
@@ -43,14 +42,11 @@ export class AppComponent implements AfterViewInit {
     }
   ];
 
-
-
   constructor(private cdr: ChangeDetectorRef) { }
 
   ngAfterViewInit(): void {
     this.animateWhoAmI();
   }
-
 
   animateWhoAmI(): void {
     document.addEventListener('DOMContentLoaded', (event) => {
@@ -83,9 +79,7 @@ export class AppComponent implements AfterViewInit {
           });
         }, index * 8000);
       });
-
       animateText();
-
     });
   }
 }
