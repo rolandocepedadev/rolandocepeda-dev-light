@@ -4,4 +4,5 @@ export class Project {
   description: string;
   timeline: string;
   imageURL: string;
+  websiteURL?: string;
 }

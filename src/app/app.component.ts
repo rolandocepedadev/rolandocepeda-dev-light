@@ -17,7 +17,8 @@ export class AppComponent implements AfterViewInit {
       company: 'Personal',
       description: '',
       timeline: '',
-      imageURL: 'assets/images/cicd_pipeline_infograph.png'
+      imageURL: 'assets/images/cicd_pipeline_infograph.png',
+      websiteURL: 'https://gitlab.com/rolandocepeda-dev/rolandocepeda-dev-light/-/pipelines'
     },
     {
       name: 'Collide',

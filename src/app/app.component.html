@@ -51,11 +51,13 @@
     </h1>
     <div class="carousel">
       <mat-card class="item" *ngFor="let project of projects">
-        <mat-card-header>
-          <mat-card-title>{{project.name}}</mat-card-title>
-          <mat-card-subtitle>{{project.company}}</mat-card-subtitle>
-        </mat-card-header>
-        <img style="width: 100%;" src="{{project.imageURL}}">
+        <a href="{{project.websiteURL}}">
+          <mat-card-header>
+            <mat-card-title>{{project.name}}</mat-card-title>
+            <mat-card-subtitle>{{project.company}}</mat-card-subtitle>
+          </mat-card-header>
+          <img style="width: 100%;" src="{{project.imageURL}}">
+        </a>
       </mat-card>
     </div>
   </div>
