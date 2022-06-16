@@ -1,4 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { Project } from './project';
 @Component({
   selector: 'app-root',
@@ -18,35 +19,45 @@ export class AppComponent implements AfterViewInit {
       description: '',
       timeline: '',
       imageURL: 'assets/images/cicd_pipeline_infograph.png',
-      websiteURL: 'https://gitlab.com/rolandocepeda-dev/rolandocepeda-dev-light/-/pipelines'
+      websiteURL: 'https://gitlab.com/rolandocepeda-dev/rolandocepeda-dev-light/-/pipelines',
+      tags: ['DevOps', 'Angular', 'CI/CD', 'AWS']
     },
     {
       name: 'Collide',
       company: 'Mantech | JCC2',
       description: '',
       timeline: '',
-      imageURL: 'assets/images/collide.png'
+      imageURL: 'assets/images/collide.png',
+      tags: ['Angular', 'NodeJS', 'CI/CD', 'TDD', 'Agile', 'Postgres']
     },
     {
       name: 'CCAT',
       company: 'Mantech | Unified Platform',
       description: '',
       timeline: '',
-      imageURL: 'assets/images/rocketchat.png'
+      imageURL: 'assets/images/rocketchat.png',
+      tags: ['Openshift', 'CI/CD', 'MeteorJS', 'MongoDB']
     },
     {
       name: 'ACEIOS',
       company: 'CACI',
       description: '',
       timeline: '',
-      imageURL: 'assets/images/caci.jpeg'
+      imageURL: 'assets/images/caci.jpeg',
+      tags: ['Angular', 'JavaEE', 'Bash', 'GeoServer', 'Openlayers']
     }
   ];
 
-  constructor(private cdr: ChangeDetectorRef) { }
+  constructor() { }
 
   ngAfterViewInit(): void {
     this.animateWhoAmI();
+  }
+
+  openUrl(url: string): void {
+    if (url) {
+      window.open(url);
+    }
   }
 
   animateWhoAmI(): void {

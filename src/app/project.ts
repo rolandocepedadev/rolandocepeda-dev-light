@@ -5,4 +5,5 @@ export class Project {
   timeline: string;
   imageURL: string;
   websiteURL?: string;
+  tags: string[];
 }

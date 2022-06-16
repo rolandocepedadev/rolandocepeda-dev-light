@@ -50,14 +50,19 @@
       My Work
     </h1>
     <div class="carousel">
-      <mat-card class="item" *ngFor="let project of projects">
-        <a href="{{project.websiteURL}}">
+      <mat-card class="item" *ngFor="let project of projects" (click)="openUrl(project.websiteURL)">
           <mat-card-header>
             <mat-card-title>{{project.name}}</mat-card-title>
             <mat-card-subtitle>{{project.company}}</mat-card-subtitle>
           </mat-card-header>
-          <img style="width: 100%;" src="{{project.imageURL}}">
-        </a>
+          <mat-card-content>
+            <img style="width: 100%;" src="{{project.imageURL}}">
+          </mat-card-content>
+          <mat-card-actions class="tags">
+            <mat-chip-list>
+              <mat-chip *ngFor="let tag of project.tags">{{tag}}</mat-chip>
+            </mat-chip-list>
+          </mat-card-actions>
       </mat-card>
     </div>
   </div>
