@@ -1,26 +1,354 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    /* Vercel Design System Grays */
+    --ds-gray-1000: hsl(0, 0%, 6%);
+    --ds-gray-900: hsl(0, 0%, 9%);
+    --ds-gray-800: hsl(0, 0%, 12%);
+    --ds-gray-700: hsl(0, 0%, 15%);
+    --ds-gray-600: hsl(0, 0%, 21%);
+    --ds-gray-500: hsl(0, 0%, 39%);
+    --ds-gray-400: hsl(0, 0%, 52%);
+    --ds-gray-300: hsl(0, 0%, 71%);
+    --ds-gray-200: hsl(0, 0%, 89%);
+    --ds-gray-100: hsl(0, 0%, 96%);
+    --ds-gray-50: hsl(0, 0%, 98%);
+
+    /* Theme Colors */
+    --background: #000000;
+    --secondary-background: #171717;
+    --foreground: #ffffff;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --text-primary: #ffffff;
+    --text-secondary: var(--ds-gray-300);
+    --text-muted: var(--ds-gray-400);
+    --accent: var(--ds-gray-700);
+    --accent-hover: var(--ds-gray-600);
+    --accent-soft: var(--ds-gray-900);
+    --border-subtle: var(--ds-gray-800);
+    --border-focus: var(--ds-gray-500);
+    --hover-surface: var(--ds-gray-900);
+    --section-alt: var(--ds-gray-900);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    /* Semantic color mappings for Tailwind */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-surface: var(--surface);
+    --color-surface-raised: var(--surface-raised);
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-muted: var(--text-muted);
+    --color-accent: var(--accent);
+    --color-accent-hover: var(--accent-hover);
+    --color-accent-soft: var(--accent-soft);
+    --color-border-subtle: var(--border-subtle);
+    --color-border-focus: var(--border-focus);
+    --color-hover-surface: var(--hover-surface);
+    --color-section-alt: var(--section-alt);
+
+    /* Vercel grays for direct use */
+    --color-gray-1000: var(--ds-gray-1000);
+    --color-gray-900: var(--ds-gray-900);
+    --color-gray-800: var(--ds-gray-800);
+    --color-gray-700: var(--ds-gray-700);
+    --color-gray-600: var(--ds-gray-600);
+    --color-gray-500: var(--ds-gray-500);
+    --color-gray-400: var(--ds-gray-400);
+    --color-gray-300: var(--ds-gray-300);
+    --color-gray-200: var(--ds-gray-200);
+    --color-gray-100: var(--ds-gray-100);
+    --color-gray-50: var(--ds-gray-50);
+
+    --font-display:
+        "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-sans:
+        "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --spacing-section: 7.5rem; /* 120px */
+    --spacing-section-mobile: 5rem; /* 80px */
+    --spacing-component: 3rem; /* 48px */
+    --spacing-element: 1.5rem; /* 24px */
+
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-focus: 0 0 0 2px var(--ds-gray-500);
+
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-full: 9999px;
+
+    --animate-fade-in-up: fade-in-up 0.6s ease-out;
+    --animate-fade-in-left: fade-in-left 0.6s ease-out;
+    --animate-fade-in-right: fade-in-right 0.6s ease-out;
+    --animate-glow: glow 2s ease-in-out infinite alternate;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Vercel-style selection */
+::selection {
+    background: var(--ds-gray-700);
+    color: #ffffff;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fade-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        box-shadow:
+            0 0 5px #22c55e,
+            0 0 10px #22c55e,
+            0 0 15px #22c55e;
+    }
+    to {
+        box-shadow:
+            0 0 10px #22c55e,
+            0 0 20px #22c55e,
+            0 0 30px #22c55e;
+    }
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Vercel-style selection */
+::selection {
+    background: hsla(var(--ds-gray-1000-value), 1);
+    color: #ffffff;
+}
+
+/* Custom scrollbar - Vercel style */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ds-gray-700);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ds-gray-600);
+}
+
+/* Focus styles - Vercel inspired */
+:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+/* Button focus ring */
+button:focus-visible {
+    box-shadow: 0 0 0 2px var(--border-focus);
+    outline: none;
+}
+
+/* Smooth transitions for color scheme changes */
+* {
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* Status dot glow animation */
+.status-dot-glow {
+    animation: var(--animate-glow);
+}
+
+/* Tech grid hover animations */
+.grid-item {
+    transition: all 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.grid-item img {
+    transition: all 0.3s ease;
+}
+
+/* Highlight block animation */
+.highlight {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transform: translate(0, 0);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Grid item hover states */
+.grid-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Smooth entrance animation for tech grid */
+@keyframes fadeInGrid {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.grid-item {
+    animation: fadeInGrid 0.6s ease-out forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/* Vercel-style subtle animations */
+@media (prefers-reduced-motion: no-preference) {
+    * {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Typography improvements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    letter-spacing: -0.025em;
+    font-weight: 600;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+/* Links */
+a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--text-secondary);
+}
+
+/* Form elements */
+input,
+textarea,
+select {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--border-focus);
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+/* Code styling */
+code {
+    background: var(--hover-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: "SF Mono", "Monaco", "Inconsolata", "Roboto Mono", monospace;
+    font-size: 0.875em;
+    padding: 0.125rem 0.25rem;
+}
+
+/* Invert filter for images on white background */
+.invert {
+    filter: invert(1) !important;
+    transition: filter 0.3s ease !important;
+}
+
+/* Subtle gradient overlays for depth */
+.gradient-subtle {
+    background: linear-gradient(
+        180deg,
+        var(--background) 0%,
+        var(--hover-surface) 100%
+    );
 }

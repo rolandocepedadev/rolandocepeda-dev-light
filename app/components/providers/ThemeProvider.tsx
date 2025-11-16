@@ -1,0 +1,90 @@
+'use client';
+
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import {
+  Theme,
+  defaultTheme,
+  applyTheme,
+  saveTheme,
+  loadSavedTheme,
+  getThemeByName,
+  availableThemes,
+} from '../../lib/theme';
+
+interface ThemeContextType {
+  currentTheme: Theme;
+  setTheme: (themeName: string) => void;
+  availableThemes: Theme[];
+  isLoading: boolean;
+}
+
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+
+interface ThemeProviderProps {
+  children: React.ReactNode;
+}
+
+export function ThemeProvider({ children }: ThemeProviderProps) {
+  const [currentTheme, setCurrentTheme] = useState<Theme>(defaultTheme);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Initialize theme on mount
+  useEffect(() => {
+    const savedTheme = loadSavedTheme();
+    const theme = savedTheme ? getThemeByName(savedTheme) : defaultTheme;
+
+    setCurrentTheme(theme);
+    applyTheme(theme);
+    setIsLoading(false);
+  }, []);
+
+  // Apply theme changes
+  useEffect(() => {
+    if (!isLoading) {
+      applyTheme(currentTheme);
+    }
+  }, [currentTheme, isLoading]);
+
+  const handleSetTheme = (themeName: string) => {
+    const theme = getThemeByName(themeName);
+    setCurrentTheme(theme);
+    saveTheme(themeName);
+  };
+
+  const value: ThemeContextType = {
+    currentTheme,
+    setTheme: handleSetTheme,
+    availableThemes,
+    isLoading,
+  };
+
+  return (
+    <ThemeContext.Provider value={value}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export function useTheme() {
+  const context = useContext(ThemeContext);
+  if (context === undefined) {
+    throw new Error('useTheme must be used within a ThemeProvider');
+  }
+  return context;
+}
+
+// Theme toggle hook for easy light/dark switching
+export function useThemeToggle() {
+  const { currentTheme, setTheme } = useTheme();
+
+  const toggleTheme = () => {
+    const newTheme = currentTheme.name === 'Vercel Dark' ? 'Vercel Light' : 'Vercel Dark';
+    setTheme(newTheme);
+  };
+
+  return {
+    isDark: currentTheme.name === 'Vercel Dark',
+    isLight: currentTheme.name === 'Vercel Light',
+    toggleTheme,
+  };
+}

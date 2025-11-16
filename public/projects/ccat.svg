@@ -1,0 +1,81 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#fafafa"/>
+
+  <!-- Application window -->
+  <rect x="50" y="50" width="700" height="400" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="50" y="50" width="700" height="80" rx="12" fill="#dc2626"/>
+  <rect x="50" y="118" width="700" height="1" fill="#ffffff" opacity="0.2"/>
+
+  <!-- CCAT Logo/Title -->
+  <text x="80" y="95" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">CCAT</text>
+  <text x="80" y="115" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" opacity="0.9">Comprehensive Competency Assessment Tool</text>
+
+  <!-- Progress indicator -->
+  <rect x="550" y="85" width="120" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
+  <rect x="550" y="85" width="72" height="8" rx="4" fill="#ffffff"/>
+  <text x="680" y="105" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11">Question 12 of 20</text>
+
+  <!-- Timer -->
+  <circle cx="720" cy="90" r="16" fill="#ffffff" opacity="0.2"/>
+  <text x="720" y="95" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">8:42</text>
+
+  <!-- Main content area -->
+  <rect x="80" y="150" width="640" height="260" fill="#ffffff"/>
+
+  <!-- Question section -->
+  <text x="100" y="180" fill="#1f2937" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Technical Skills Assessment</text>
+
+  <!-- Question -->
+  <rect x="100" y="200" width="600" height="80" rx="8" fill="#f8fafc" stroke="#e5e5e5"/>
+  <text x="120" y="225" fill="#374151" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Which of the following best describes the primary purpose of containerization in modern DevOps practices?</text>
+
+  <!-- Multiple choice options -->
+  <g>
+    <!-- Option A -->
+    <rect x="120" y="300" width="560" height="20" rx="4" fill="transparent" stroke="#10b981" stroke-width="2"/>
+    <circle cx="135" cy="310" r="6" fill="#10b981"/>
+    <text x="155" y="315" fill="#1f2937" font-family="system-ui, sans-serif" font-size="13">A. To provide consistent environments across development, testing, and production</text>
+
+    <!-- Option B -->
+    <rect x="120" y="330" width="560" height="20" rx="4" fill="transparent" stroke="#e5e5e5"/>
+    <circle cx="135" cy="340" r="6" fill="transparent" stroke="#d1d5db"/>
+    <text x="155" y="345" fill="#6b7280" font-family="system-ui, sans-serif" font-size="13">B. To replace virtual machines entirely in all use cases</text>
+
+    <!-- Option C -->
+    <rect x="120" y="360" width="560" height="20" rx="4" fill="transparent" stroke="#e5e5e5"/>
+    <circle cx="135" cy="370" r="6" fill="transparent" stroke="#d1d5db"/>
+    <text x="155" y="375" fill="#6b7280" font-family="system-ui, sans-serif" font-size="13">C. To eliminate the need for configuration management tools</text>
+
+    <!-- Option D -->
+    <rect x="120" y="390" width="560" height="20" rx="4" fill="transparent" stroke="#e5e5e5"/>
+    <circle cx="135" cy="400" r="6" fill="transparent" stroke="#d1d5db"/>
+    <text x="155" y="405" fill="#6b7280" font-family="system-ui, sans-serif" font-size="13">D. To increase hardware resource consumption for better performance</text>
+  </g>
+
+  <!-- Navigation buttons -->
+  <rect x="500" y="430" width="80" height="32" rx="6" fill="transparent" stroke="#d1d5db"/>
+  <text x="540" y="450" text-anchor="middle" fill="#6b7280" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Previous</text>
+
+  <rect x="590" y="430" width="80" height="32" rx="6" fill="#dc2626"/>
+  <text x="630" y="450" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Next</text>
+
+  <!-- Sidebar -->
+  <rect x="70" y="150" width="2" height="260" fill="#e5e5e5"/>
+  <rect x="50" y="150" width="40" height="260" fill="#f9fafb"/>
+
+  <!-- Question status indicators -->
+  <circle cx="70" cy="170" r="4" fill="#10b981"/>
+  <circle cx="70" cy="190" r="4" fill="#10b981"/>
+  <circle cx="70" cy="210" r="4" fill="#10b981"/>
+  <circle cx="70" cy="230" r="4" fill="#dc2626"/>
+  <circle cx="70" cy="250" r="4" fill="#d1d5db"/>
+  <circle cx="70" cy="270" r="4" fill="#d1d5db"/>
+
+  <!-- Competency areas -->
+  <text x="100" y="470" fill="#6b7280" font-family="system-ui, sans-serif" font-size="11" font-weight="500">DevOps • Cloud Infrastructure • System Administration • Programming</text>
+
+  <!-- CCAT label -->
+  <text x="400" y="480" text-anchor="middle" fill="#525252" font-family="system-ui, sans-serif" font-size="14" font-weight="500">Competency Assessment Tool</text>
+</svg>
