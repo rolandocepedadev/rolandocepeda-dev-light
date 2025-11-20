@@ -33,7 +33,7 @@ export function Toolbar() {
           <div className="flex items-center justify-center">
             <Button
               size="sm"
-              href="#contact"
+              href="mailto:hello@rolandocepeda.dev"
               className="text-xs px-3 py-1.5 h-8"
             >
               Get in touch →
@@ -57,7 +57,7 @@ export function Toolbar() {
           <div className="flex justify-center">
             <Button
               size="sm"
-              href="#contact"
+              href="mailto:hello@rolandocepeda.dev"
               className="text-xs px-3 py-1.5 h-8"
             >
               Get in touch →

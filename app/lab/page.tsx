@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Toolbar } from "../components/ui/Toolbar";
 import LetterGlitch from "../components/ui/LetterGlitch";
 
@@ -203,70 +203,74 @@ const CubeAnimation = () => {
 
   // --- Main cube drawing ----------------------------------------
 
-  const drawCube = (rx: number, ry: number, rz: number) => {
-    const screen: string[][] = Array(NB_ROWS)
-      .fill(null)
-      .map(() => Array(NB_COLS).fill(" "));
+  const drawCube = useCallback(
+    (rx: number, ry: number, rz: number) => {
+      const screen: string[][] = Array(NB_ROWS)
+        .fill(null)
+        .map(() => Array(NB_COLS).fill(" "));
 
-    cubeTriangles.forEach((triangle, s) => {
-      const transformedVertices = triangle.map((vertexIndex) => {
-        let vertex = { ...cubeVertices[vertexIndex] };
+      cubeTriangles.forEach((triangle, s) => {
+        const transformedVertices = triangle.map((vertexIndex) => {
+          let vertex = { ...cubeVertices[vertexIndex] };
 
-        // Rotate
-        vertex = rotateAroundX(vertex, rx);
-        vertex = rotateAroundY(vertex, ry);
-        vertex = rotateAroundZ(vertex, rz);
+          // Rotate
+          vertex = rotateAroundX(vertex, rx);
+          vertex = rotateAroundY(vertex, ry);
+          vertex = rotateAroundZ(vertex, rz);
 
-        // Push into screen (match Zig: +8)
-        vertex.z += 8;
+          // Push into screen (match Zig: +8)
+          vertex.z += 8;
 
-        // Scale (match Zig: 60 and x *= 3 * scale)
-        const scale = 60;
-        vertex.y *= scale;
-        vertex.x *= scale * 3;
+          // Scale (match Zig: 60 and x *= 3 * scale)
+          const scale = 60;
+          vertex.y *= scale;
+          vertex.x *= scale * 3;
 
-        return vertex;
+          return vertex;
+        });
+
+        // Back-face culling (same as Zig)
+        const v01 = {
+          x: transformedVertices[1].x - transformedVertices[0].x,
+          y: transformedVertices[1].y - transformedVertices[0].y,
+          z: transformedVertices[1].z - transformedVertices[0].z,
+        };
+        const v02 = {
+          x: transformedVertices[2].x - transformedVertices[0].x,
+          y: transformedVertices[2].y - transformedVertices[0].y,
+          z: transformedVertices[2].z - transformedVertices[0].z,
+        };
+
+        const normal = {
+          x: v01.y * v02.z - v01.z * v02.y,
+          y: v01.z * v02.x - v01.x * v02.z,
+          z: v01.x * v02.y - v01.y * v02.x,
+        };
+
+        const camera = { x: 0, y: 0, z: 1 };
+        const dotProduct =
+          camera.x * normal.x + camera.y * normal.y + camera.z * normal.z;
+
+        if (dotProduct >= 0) return;
+
+        // Project to 2D
+        const projectedPoints = transformedVertices.map(project);
+
+        // Draw the triangle with the Zig-style rasterizer
+        drawTriangle(
+          screen,
+          projectedPoints[0],
+          projectedPoints[1],
+          projectedPoints[2],
+          symbols[s] || "*",
+        );
       });
 
-      // Back-face culling (same as Zig)
-      const v01 = {
-        x: transformedVertices[1].x - transformedVertices[0].x,
-        y: transformedVertices[1].y - transformedVertices[0].y,
-        z: transformedVertices[1].z - transformedVertices[0].z,
-      };
-      const v02 = {
-        x: transformedVertices[2].x - transformedVertices[0].x,
-        y: transformedVertices[2].y - transformedVertices[0].y,
-        z: transformedVertices[2].z - transformedVertices[0].z,
-      };
-
-      const normal = {
-        x: v01.y * v02.z - v01.z * v02.y,
-        y: v01.z * v02.x - v01.x * v02.z,
-        z: v01.x * v02.y - v01.y * v02.x,
-      };
-
-      const camera = { x: 0, y: 0, z: 1 };
-      const dotProduct =
-        camera.x * normal.x + camera.y * normal.y + camera.z * normal.z;
-
-      if (dotProduct >= 0) return;
-
-      // Project to 2D
-      const projectedPoints = transformedVertices.map(project);
-
-      // Draw the triangle with the Zig-style rasterizer
-      drawTriangle(
-        screen,
-        projectedPoints[0],
-        projectedPoints[1],
-        projectedPoints[2],
-        symbols[s] || "*",
-      );
-    });
-
-    return screen.map((row) => row.join("")).join("\n");
-  };
+      return screen.map((row) => row.join("")).join("\n");
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   useEffect(() => {
     let rx = 0;
@@ -296,7 +300,7 @@ const CubeAnimation = () => {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, []);
+  }, [drawCube]);
 
   return (
     <pre
@@ -313,7 +317,7 @@ export default function Lab() {
   const [isLoading, setIsLoading] = useState(true);
   const [isGlitchFading, setIsGlitchFading] = useState(false);
   const [lines, setLines] = useState<TerminalLine[]>([]);
-  const [showTerminal, setShowTerminal] = useState(false);
+  const [showTerminal] = useState(true);
   const [currentCommand, setCurrentCommand] = useState("");
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -358,28 +362,23 @@ export default function Lab() {
     }
   };
 
-  const addLine = (line: TerminalLine) => {
-    setLines((prev) => {
-      const newLines = [...prev, line];
-      // Keep only the last MAX_LINES lines to prevent memory issues
-      if (newLines.length > MAX_LINES) {
-        return newLines.slice(-MAX_LINES);
-      }
-      return newLines;
-    });
-  };
+  const addLine = useCallback(
+    (line: TerminalLine) => {
+      setLines((prev) => {
+        const newLines = [...prev, line];
+
+        // Keep only the last MAX_LINES lines to prevent memory issues
+        if (newLines.length > MAX_LINES) {
+          return newLines.slice(-MAX_LINES);
+        }
+        return newLines;
+      });
+    },
+    [MAX_LINES],
+  );
 
   useEffect(() => {
-    // Ensure clean initial state
-    setLines([]);
-    setShowTerminal(false);
-    setIsLoading(true);
-    setIsGlitchFading(false);
-
     console.log("Lab loading sequence started");
-
-    // Show terminal immediately so it's visible during fade-out
-    setShowTerminal(true);
 
     const fadeTimeout = setTimeout(() => {
       console.log("Starting glitch fade out");
@@ -407,7 +406,7 @@ export default function Lab() {
       clearTimeout(fadeTimeout);
       clearTimeout(loadingTimeout);
     };
-  }, []);
+  }, [addLine]);
 
   useEffect(() => {
     if (!isLoading && inputRef.current) {
@@ -571,14 +570,14 @@ Keep exploring, and remember:
         <>
           {/* Background overlay for smoother fade */}
           <div
-            className={`fixed inset-0 z-[99] bg-black transition-opacity duration-[2000ms] ease-out ${
+            className={`fixed inset-0 z-99 bg-black transition-opacity duration-2000 ease-out ${
               isGlitchFading ? "opacity-0" : "opacity-100"
             }`}
           />
 
           {/* Matrix effect */}
           <div
-            className={`fixed inset-0 z-[100] will-change-transform ${
+            className={`fixed inset-0 z-100 will-change-transform ${
               isGlitchFading
                 ? "animate-[fadeOut_2200ms_cubic-bezier(0.25,0.1,0.25,1)_forwards]"
                 : ""

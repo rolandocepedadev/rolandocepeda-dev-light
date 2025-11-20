@@ -1,0 +1,70 @@
+default:
+  image: node:24
+
+variables:
+  PNPM_CACHE_FOLDER: .pnpm-store
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .pnpm-store/
+    - node_modules/
+
+stages:
+  - install
+  - lint
+  - build
+  - deploy
+
+install:
+  stage: install
+  script:
+    - npm install -g pnpm@latest
+    - pnpm config set store-dir $PNPM_CACHE_FOLDER
+    - pnpm install --frozen-lockfile
+  artifacts:
+    expire_in: 1 hour
+    paths:
+      - node_modules/
+
+lint:
+  stage: lint
+  script:
+    - npm install -g pnpm@latest
+    - pnpm run lint
+  dependencies:
+    - install
+
+build:
+  stage: build
+  script:
+    - npm install -g pnpm@latest
+    - pnpm run build
+  artifacts:
+    expire_in: 1 hour
+    paths:
+      - .next/
+      - public/
+      - package.json
+      - pnpm-lock.yaml
+  dependencies:
+    - install
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+deploy:
+  stage: deploy
+  image: node:24
+  before_script:
+    - apt-get update && apt-get install -y openssh-client zip curl
+    - chmod +x scripts/deploy.sh
+  script:
+    - ./scripts/deploy.sh
+  dependencies:
+    - build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+  environment:
+    name: production
+    url: http://$SSH_IP:3000

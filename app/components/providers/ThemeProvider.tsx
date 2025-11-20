@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from "react";
 import {
   Theme,
   defaultTheme,
@@ -9,7 +9,7 @@ import {
   loadSavedTheme,
   getThemeByName,
   availableThemes,
-} from '../../lib/theme';
+} from "../../lib/theme";
 
 interface ThemeContextType {
   currentTheme: Theme;
@@ -25,18 +25,25 @@ interface ThemeProviderProps {
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [currentTheme, setCurrentTheme] = useState<Theme>(defaultTheme);
-  const [isLoading, setIsLoading] = useState(true);
+  // Use lazy initialization to avoid setState in effect
+  const [currentTheme, setCurrentTheme] = useState<Theme>(() => {
+    if (typeof window === "undefined") return defaultTheme;
+    const savedTheme = loadSavedTheme();
+    return savedTheme ? getThemeByName(savedTheme) : defaultTheme;
+  });
+  const [isLoading] = useState(false);
+
+  // Apply dark class immediately to prevent flash
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      document.documentElement.classList.add("dark");
+    }
+  }, []);
 
   // Initialize theme on mount
   useEffect(() => {
-    const savedTheme = loadSavedTheme();
-    const theme = savedTheme ? getThemeByName(savedTheme) : defaultTheme;
-
-    setCurrentTheme(theme);
-    applyTheme(theme);
-    setIsLoading(false);
-  }, []);
+    applyTheme(currentTheme);
+  }, [currentTheme]);
 
   // Apply theme changes
   useEffect(() => {
@@ -59,16 +66,14 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   };
 
   return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (context === undefined) {
-    throw new Error('useTheme must be used within a ThemeProvider');
+    throw new Error("useTheme must be used within a ThemeProvider");
   }
   return context;
 }
@@ -78,13 +83,14 @@ export function useThemeToggle() {
   const { currentTheme, setTheme } = useTheme();
 
   const toggleTheme = () => {
-    const newTheme = currentTheme.name === 'Vercel Dark' ? 'Vercel Light' : 'Vercel Dark';
+    const newTheme =
+      currentTheme.name === "Vercel Dark" ? "Vercel Light" : "Vercel Dark";
     setTheme(newTheme);
   };
 
   return {
-    isDark: currentTheme.name === 'Vercel Dark',
-    isLight: currentTheme.name === 'Vercel Light',
+    isDark: currentTheme.name === "Vercel Dark",
+    isLight: currentTheme.name === "Vercel Light",
     toggleTheme,
   };
 }

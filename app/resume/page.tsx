@@ -1,12 +1,33 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 
 declare global {
   interface Window {
-    pdfjsLib: any;
+    pdfjsLib: {
+      getDocument: (url: string) => { promise: Promise<PDFDocument> };
+      GlobalWorkerOptions: { workerSrc: string };
+    };
   }
+}
+
+interface PDFDocument {
+  numPages: number;
+  getPage: (pageNum: number) => Promise<PDFPage>;
+}
+
+interface PDFPage {
+  render: (renderContext: {
+    canvasContext: CanvasRenderingContext2D;
+    viewport: PDFViewport;
+  }) => { promise: Promise<void> };
+  getViewport: (params: { scale: number }) => PDFViewport;
+}
+
+interface PDFViewport {
+  width: number;
+  height: number;
 }
 
 export default function ResumePage() {
@@ -15,8 +36,7 @@ export default function ResumePage() {
   const [error, setError] = useState<string | null>(null);
   const [scale, setScale] = useState(1.2);
   const [totalPages, setTotalPages] = useState(0);
-  const [pdfDoc, setPdfDoc] = useState<any>(null);
-  const [pages, setPages] = useState<HTMLCanvasElement[]>([]);
+  const [pdfDoc, setPdfDoc] = useState<PDFDocument | null>(null);
 
   useEffect(() => {
     // Load PDF.js from CDN
@@ -34,12 +54,6 @@ export default function ResumePage() {
       }
     };
   }, []);
-
-  useEffect(() => {
-    if (pdfDoc) {
-      renderAllPages();
-    }
-  }, [scale, pdfDoc]);
 
   const loadPDF = async () => {
     try {
@@ -62,12 +76,11 @@ export default function ResumePage() {
     }
   };
 
-  const renderAllPages = async () => {
+  const renderAllPages = useCallback(async () => {
     if (!pdfDoc || !containerRef.current) return;
 
     try {
       setLoading(true);
-      const newPages: HTMLCanvasElement[] = [];
 
       // Clear existing pages
       const container = containerRef.current;
@@ -99,19 +112,22 @@ export default function ResumePage() {
         const pageWrapper = document.createElement("div");
         pageWrapper.className = "flex justify-center";
         pageWrapper.appendChild(canvas);
-
         container.appendChild(pageWrapper);
-        newPages.push(canvas);
       }
 
-      setPages(newPages);
       setLoading(false);
     } catch (err) {
       console.error("Error rendering pages:", err);
       setError("Failed to render pages");
       setLoading(false);
     }
-  };
+  }, [pdfDoc, totalPages, scale]);
+
+  useEffect(() => {
+    if (pdfDoc) {
+      renderAllPages();
+    }
+  }, [pdfDoc, renderAllPages]);
 
   const zoomIn = () => {
     const newScale = Math.min(scale + 0.2, 2.5);

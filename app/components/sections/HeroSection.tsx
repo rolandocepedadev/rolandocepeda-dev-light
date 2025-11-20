@@ -65,7 +65,7 @@ export function HeroSection() {
 
   return (
     <section
-      className="min-h-screen flex items-center justify-center px-6 py-20 pt-32"
+      className="min-h-screen flex items-center justify-center px-6 py-20 pt-40 md:pt-32"
       style={{
         background: `
           /* Black fade at bottom */
@@ -103,7 +103,7 @@ export function HeroSection() {
       }}
     >
       <div className="w-full max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center pt-20">
           {/* Image Column */}
           <motion.div
             initial={{ opacity: 0, x: -50, scale: 0.9 }}
@@ -129,7 +129,7 @@ export function HeroSection() {
               </div>
               {/* Subtle background decoration */}
               <motion.div
-                className="absolute -inset-4 bg-gradient-to-br from-accent-soft to-transparent rounded-full -z-10 opacity-60"
+                className="absolute -inset-4 bg-linear-to-br from-accent-soft to-transparent rounded-full -z-10 opacity-60"
                 initial={{ scale: 0, rotate: 180 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{
@@ -166,7 +166,7 @@ export function HeroSection() {
                     delay: isInitialLoad ? 3.6 : 0.4,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="block lg:inline bg-gradient-to-r from-white via-gray-200 to-white bg-clip-text text-transparent"
+                  className="block lg:inline bg-linear-to-r from-white via-gray-200 to-white bg-clip-text text-transparent"
                 >
                   ROLANDO CEPEDA
                 </motion.span>

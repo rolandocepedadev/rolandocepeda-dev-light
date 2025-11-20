@@ -1,10 +1,10 @@
 # Rolando Cepeda - Portfolio Website
 
-A modern, premium personal portfolio built with Next.js, featuring Vercel's signature black, white, and gray aesthetic with bold typography and minimal design.
+A modern, premium personal portfolio built with Next.js, featuring a modern black, white, and gray aesthetic with bold typography and minimal design.
 
 ## 🚀 Features
 
-- **Vercel Aesthetic**: Bold black background with clean white text and gray accents
+- **Aesthetic**: Bold black background with clean white text and gray accents
 - **Premium Design**: Minimal design with generous whitespace and modern typography
 - **Smooth Animations**: Powered by Framer Motion with intersection observers for performance
 - **Responsive**: Mobile-first design that works seamlessly across all devices
@@ -73,32 +73,6 @@ app/
 
 ## 🎨 Design System & Theming
 
-### Theme Architecture
-The portfolio uses a flexible CSS custom properties-based theme system that allows for easy theme switching and customization.
-
-### Current Theme: Vercel Dark
-- **Background**: #000000 (pure black)
-- **Surface**: #ffffff (white cards and sections)
-- **Primary Text**: #ffffff (white)
-- **Secondary Text**: ds-gray-300 (light gray)
-- **Accent**: ds-gray-700 (medium gray for buttons)
-- **Borders**: ds-gray-800 (dark gray borders)
-
-### Vercel Design System Grays
-```css
---ds-gray-1000: hsl(0, 0%, 6%)   /* Darkest */
---ds-gray-900:  hsl(0, 0%, 9%)
---ds-gray-800:  hsl(0, 0%, 12%)
---ds-gray-700:  hsl(0, 0%, 15%)
---ds-gray-600:  hsl(0, 0%, 21%)
---ds-gray-500:  hsl(0, 0%, 39%)
---ds-gray-400:  hsl(0, 0%, 52%)
---ds-gray-300:  hsl(0, 0%, 71%)
---ds-gray-200:  hsl(0, 0%, 89%)
---ds-gray-100:  hsl(0, 0%, 96%)
---ds-gray-50:   hsl(0, 0%, 98%)  /* Lightest */
-```
-
 ### Theme Variables
 All colors are defined as CSS custom properties in `globals.css`:
 ```css
@@ -163,8 +137,8 @@ const skills = [
 
 #### Switching Themes
 Two themes are available:
-- **Vercel Dark** (default): Black background with white text
-- **Vercel Light**: White background with black text
+- **Dark** (default): Black background with white text
+- **Light**: White background with black text
 
 #### Creating Custom Themes
 1. Define your theme in `app/lib/theme.ts`:
@@ -176,13 +150,13 @@ export const customTheme: Theme = {
     foreground: '#your-text-color',
     // ... other colors
   },
-  grays: vercelGrays, // Or your custom gray scale
+  grays: Grays, // Or your custom gray scale
 };
 ```
 
 2. Add to available themes:
 ```typescript
-export const availableThemes = [vercelDarkTheme, vercelLightTheme, customTheme];
+export const availableThemes = [DarkTheme, LightTheme, customTheme];
 ```
 
 #### Theme Structure
@@ -239,14 +213,15 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/rolandocepeda/rolandocepeda.dev/issues).
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://gitlab.com/rolandocepeda-dev/rolandocepeda-dev-light/-/issues).
 
 ## 📞 Contact
 
 - **Email**: hello@rolandocepeda.dev
 - **LinkedIn**: [linkedin.com/in/rolandocepeda](https://linkedin.com/in/rolandocepeda)
-- **GitHub**: [github.com/rolandocepeda](https://github.com/rolandocepeda)
+- **Gitlab**: [https://gitlab.com/rolandocepeda-dev](https://gitlab.com/rolandocepeda-dev)
+- **GitHub**: [https://github.com/rolandocepedadev](https://github.com/rolandocepedadev)
 
 ---
 
-Built with ❤️ by Rolando Cepeda using Vercel's design principles
+Built with ❤️ by Rolando Cepeda

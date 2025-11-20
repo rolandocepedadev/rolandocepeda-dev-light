@@ -2,11 +2,10 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { usePathname } from "next/navigation";
+
 import Link from "next/link";
 
 export default function Footer() {
-  const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -30,7 +29,7 @@ export default function Footer() {
         </motion.h2>
 
         <Link
-          href="/work"
+          href="/projects"
           className="col-span-12 lg:col-span-8 flex items-end p-4 lg:p-6 bg-neutral-300/50 backdrop-blur-sm h-[200px] lg:h-[350px] rounded-lg lg:rounded-xl text-[clamp(16px,1.4vw,24px)] font-medium leading-tight cursor-pointer hover:backdrop-blur-md transition-all duration-500 text-black"
         >
           Work
